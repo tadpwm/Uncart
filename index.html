@@ -2,65 +2,380 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UnCart Support</title>
-<style>
-:root { color-scheme: light dark; --ground: #f6f8f4; --ink: #1d2b22; --soft: #55665b; --accent: #23743f; --line: #dfe6dd; }
-@media (prefers-color-scheme: dark) {
-  :root { --ground: #15201a; --ink: #eef3ee; --soft: #a9b8ad; --accent: #7fd39a; --line: #2b3a31; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 22px 80px; }
-h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 22px; margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
-h3 { font-size: 17px; margin: 24px 0 4px; }
-p { margin: 0 0 14px; }
-ul { margin: 0 0 14px; padding-left: 22px; }
-li { margin-bottom: 6px; }
-a { color: var(--accent); }
-.lead { font-size: 19px; }
-.date, .crumb { color: var(--soft); font-size: 15px; }
-.crumb { margin-bottom: 18px; }
-.contact { font-size: 20px; font-weight: 600; }
-.foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UnCart: Stop Impulse Shopping</title>
+<meta name="description" content="UnCart is an app that helps you buy less on impulse. Put what you want on a waiting list, shield your shopping apps, and let a slow, friendly turtle keep you company through the urge.">
+<meta name="theme-color" content="#7CCBFA">
+<link rel="canonical" href="https://tadpwm.github.io/Uncart/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tadpwm.github.io/Uncart/">
+<meta property="og:title" content="UnCart: Stop Impulse Shopping">
+<meta property="og:description" content="Want it? Wait on it. Put it on your waiting list, let your turtle keep you company through the urge, and watch what you kept grow.">
+<meta property="og:image" content="https://tadpwm.github.io/Uncart/img/icon.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/PlusJakartaSans_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
-<body>
+<body data-look="forest">
+
+<!-- Drawings used more than once: the turtle's colours, a cloud, a flower and a tree. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="toteBag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBB07A"/><stop offset="0.55" stop-color="#F28B50"/><stop offset="1" stop-color="#DD6A34"/></linearGradient>
+    <radialGradient id="toteSkin" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#A6E596"/><stop offset="0.6" stop-color="#7BC96F"/><stop offset="1" stop-color="#5FB25A"/></radialGradient>
+    <linearGradient id="toteShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC79B"/><stop offset="1" stop-color="#F7A873"/></linearGradient>
+    <g id="cloud"><ellipse cx="34" cy="24" rx="34" ry="12" fill="#fff"/><ellipse cx="52" cy="14" rx="22" ry="13" fill="#fff"/><ellipse cx="26" cy="15" rx="14" ry="10" fill="#fff"/></g>
+    <g id="flower">
+      <path d="M0 0 L0 -20" stroke="#3E8E4E" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="5" cy="-8" rx="5" ry="2.5" fill="#58B368"/>
+      <circle cx="5.5" cy="-20" r="4.2" fill="currentColor"/><circle cx="1.7" cy="-14.77" r="4.2" fill="currentColor"/><circle cx="-4.45" cy="-16.77" r="4.2" fill="currentColor"/><circle cx="-4.45" cy="-23.23" r="4.2" fill="currentColor"/><circle cx="1.7" cy="-25.23" r="4.2" fill="currentColor"/>
+      <circle cx="0" cy="-20" r="3.4" fill="#FFB02E"/>
+    </g>
+    <g id="tree"><rect x="-3" y="-26" width="6" height="26" rx="2" fill="#9A6B43"/><circle cx="0" cy="-38" r="16" fill="#3E8E4E"/><circle cx="-11" cy="-30" r="11" fill="#4FA35C"/><circle cx="11" cy="-30" r="11" fill="#4FA35C"/></g>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="40" height="40">UnCart</a>
+  <nav>
+    <a href="#tour">A look around</a>
+    <a href="#try">Try it</a>
+    <a href="support.html">Support</a>
+    <a class="pill" href="#get">Coming soon</a>
+  </nav>
+</header>
+
 <main>
-<h1>UnCart Support</h1>
-<p class="lead">UnCart helps you pause before you buy. If something isn't working or you have a question, write to us and we'll help.</p>
 
-<p class="contact"><a href="mailto:tadpwm@gmail.com">tadpwm@gmail.com</a></p>
-<p>It helps if you tell us which iPhone you have and what you were doing when the problem showed up.</p>
+<!-- 1. The opening -->
+<section class="hero" id="top">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="cloud" viewBox="0 0 80 36" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="cloud c2" viewBox="0 0 80 36" aria-hidden="true"><use href="#cloud"/></svg>
 
-<h2>Common questions</h2>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span class="w" style="--i:0">Stop</span> <span class="w" style="--i:1">impulse</span><br><span class="w" style="--i:2">shopping.</span></h1>
+      <p class="lead">Want it? Wait on it. Put it on your waiting list, let your turtle keep you company through the urge, and watch what you kept grow.</p>
+      <div class="cta">
+        <span class="soon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.9 5v4.6l3.3 2-.9 1.5-4.2-2.5V7z"/></svg>
+          <span><small>Coming soon to the</small>App Store for iPhone</span>
+        </span>
+        <span class="trial">Free to try for 7 days.</span>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="hero-turtle">
+        <div class="bubble" id="heroSay" aria-live="polite">Hi! I'm a turtle, so I do everything slowly. Especially shopping.</div>
+        <button type="button" class="turtle" id="heroTurtle" aria-label="Your turtle. Tap to say hello."></button>
+      </div>
+      <div class="phone cycle" id="heroPhone"><img class="on" src="img/s-home.jpg" alt="The UnCart home screen: your turtle in its garden, above the money kept by letting things go"></div>
+    </div>
+  </div>
 
-<h3>How do I cancel my subscription or free trial?</h3>
-<p>Open the iPhone Settings app, tap your name at the top, then Subscriptions, then UnCart. You can also get there from Settings inside UnCart, under Subscription. Apple handles all payments, so cancelling and refunds go through Apple. Deleting the app does not cancel a subscription.</p>
+  <svg class="hill far" viewBox="0 200 360 140" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 262 Q60 214 130 244 T260 222 T400 250 L400 340 L-20 340 Z" style="fill:var(--far)" opacity="0.75"/></svg>
+  <svg class="hill back" viewBox="0 200 360 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hbA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--back0)"/><stop offset="1" style="stop-color:var(--back1)"/></linearGradient></defs><path d="M-20 270 Q90 180 200 250 T400 230 L400 340 L-20 340 Z" fill="url(#hbA)"/></svg>
+  <svg class="hill front" viewBox="0 200 360 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hfA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--front0)"/><stop offset="1" style="stop-color:var(--ground)"/></linearGradient></defs><path d="M-20 296 Q110 232 220 286 T400 276 L400 340 L-20 340 Z" fill="#000" opacity="0.1"/><path d="M-20 300 Q110 236 220 290 T400 280 L400 340 L-20 340 Z" fill="url(#hfA)"/><path d="M-20 300 Q110 236 220 290 T400 280" fill="none" stroke="#fff" stroke-width="2" opacity="0.35" vector-effect="non-scaling-stroke"/></svg>
+  <div class="meadow" id="heroMeadow" aria-hidden="true"></div>
+</section>
 
-<h3>How do I ask for a refund?</h3>
-<p>Refunds are decided by Apple. Go to reportaproblem.apple.com, sign in, and choose the UnCart purchase.</p>
+<!-- 2. What is UnCart? -->
+<section class="what">
+  <div class="wrap what-grid">
+    <div class="rv">
+      <div class="def">
+        <svg class="cart" viewBox="0 0 64 56" aria-hidden="true"><rect class="box" x="24" y="14" width="15" height="15" rx="3.5" fill="#F28B50" stroke="#C4572E" stroke-width="2"/><path d="M4 8h8l7 28h27l6-21H15" fill="none" stroke="#1F1B16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="46" r="4" fill="#1F1B16"/><circle cx="42" cy="46" r="4" fill="#1F1B16"/></svg>
+        <h2 class="ask-q">What is UnCart?</h2>
+        <p class="word">un·cart</p>
+        <p class="kind">verb</p>
+        <div class="rule"></div>
+        <p class="meaning">To take something back out of your cart before you buy it.</p>
+      </div>
+    </div>
+    <p class="lit" id="lit">Most impulse buys feel urgent for a few minutes and forgettable a week later. UnCart gives you something to do in those few minutes, and a slow, friendly turtle to do it with.</p>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V52C180 6 420 -6 700 34S1220 78 1440 26V100Z" fill="#FBF8F1"/></svg>
+</section>
 
-<h3>I subscribed, but UnCart is asking me to subscribe again.</h3>
-<p>On the subscription screen, tap <strong>Restore purchases</strong>. Make sure your iPhone is signed in to the same Apple account you subscribed with.</p>
+<!-- 3. What is an impulse buy? -->
+<section class="impulse">
+  <div class="wrap">
+    <h2 class="h2 rv">What is an impulse buy?</h2>
+    <p class="sub rv" style="--rd:80ms">Something you did not plan to buy until the moment you saw it. Timers, sales and one-tap buttons are there to make you buy before you think.</p>
+    <div class="tagscene rv" style="--rd:160ms" id="tags">
+      <div class="tagrow"><button type="button" class="tag">Only 2 left</button><button type="button" class="tag">Sale ends in <span id="count">9:59</span></button></div>
+      <div class="calm"><button type="button" class="turtle" id="calmTurtle" aria-label="Your turtle, calm, between sale tags and countdown timers"></button></div>
+      <div class="tagrow"><button type="button" class="tag">Buy now, 1 tap</button><button type="button" class="tag">Free shipping today</button></div>
+    </div>
+    <p class="hint" id="tagHint" aria-live="polite">Tap the tags to let them go.</p>
+  </div>
+</section>
 
-<h3>How do I turn the shopping shield off?</h3>
-<p>In UnCart, open the shopping shield from Home and choose <strong>Turn off</strong>. If you are not subscribed, the subscription screen also has a button to turn the shield off, so no app ever stays paused.</p>
+<!-- 4. Here is how I help -->
+<section class="methods" id="methods">
+  <div class="wrap">
+    <h2 class="h2 rv">Here is how I help.</h2>
+    <p class="sub rv" style="--rd:80ms">UnCart keeps track of your shopping habits and uses methods that research supports.</p>
+    <div class="mgrid">
+      <div class="method rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 5 4 5 6s-5 3-5 6v3M17 3v3c0 3-5 4-5 6s5 3 5 6v3"/></svg></div><h3>Waiting</h3><p>People choose less hastily after a wait.</p><cite>Imas, Kuhn and Mironova, "Waiting to Choose", 2022.</cite></div>
+      <div class="method rv" style="--rd:90ms"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></div><h3>Keeping track</h3><p>Keeping track is one of the best-tested ways to change a habit.</p><cite>Harkin and others, a review of 138 experiments, 2016.</cite></div>
+      <div class="method rv" style="--rd:180ms"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></div><h3>A plan for hard moments</h3><p>A plan made while calm protects you when you are not.</p><cite>Gollwitzer and Sheeran, a review of 94 experiments, 2006.</cite></div>
+      <div class="method rv" style="--rd:270ms"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Obstacles</h3><p>The easier buying is, the more people buy.</p><cite>Unal and Park, "Fewer Clicks, More Purchases", 2023.</cite></div>
+    </div>
+    <button type="button" class="quiet" id="research" aria-expanded="false">See the research</button>
+  </div>
+</section>
 
-<h3>The shield isn't pausing my shopping apps.</h3>
-<p>The shield needs Screen Time permission. Open the iPhone Settings app, go to Screen Time, and check that UnCart is allowed. Then open UnCart and turn the shield on again.</p>
+<!-- 5. A look around -->
+<section class="tour" id="tour">
+  <svg class="curve top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V52C180 6 420 -6 700 34S1220 78 1440 26V100Z" fill="#FBF8F1"/></svg>
+  <div class="tour-head"><p class="kicker">A look around</p></div>
+  <div class="tour-grid">
+    <div class="tour-steps">
 
-<h3>How do I delete everything I saved?</h3>
-<p>In UnCart, open Settings and choose <strong>Reset everything</strong>. Your data is only stored on your iPhone, so deleting the app removes it too.</p>
+      <article class="step active" style="--c:#B83F72" data-c="#B83F72">
+        <p class="kicker">Your waiting list</p>
+        <h2 class="h2">Want it?<br>Wait on it.</h2>
+        <div class="says"><div class="face" data-face></div><div><p>Anything you want waits here for a day or longer. Each thing has its own journal, which helps you keep track of what you think and feel about it.</p><p>When the wait is over, you decide: let it go, or buy it.</p></div></div>
+        <div class="phone"><img src="img/s-waiting.jpg" alt="The waiting list, with two things waiting and their prices" loading="lazy"></div>
+      </article>
 
-<h3>Can I move my data to a new iPhone?</h3>
-<p>UnCart has no accounts, so your data stays on your iPhone. If you set up a new iPhone from a backup of your old one, UnCart's data comes along with it.</p>
+      <article class="step" style="--c:#2B6CB0" data-c="#2B6CB0">
+        <p class="kicker">Should I buy this?</p>
+        <h2 class="h2">Ask before<br>you buy.</h2>
+        <div class="says"><div class="face" data-face></div><div><p>Tell me what it is and what it costs. It goes on your waiting list, not into your cart.</p></div></div>
+        <ul class="ticks"><li>Do I really need it?</li><li>Can I comfortably afford it?</li><li>Will I still care in a week?</li></ul>
+        <div class="phone"><img src="img/s-buy.jpg" alt="The Should I buy this? screen with its three questions" loading="lazy"></div>
+      </article>
 
-<h2>A note on what UnCart is</h2>
-<p>UnCart is a self-help tool. It is not medical, psychological or financial advice. If spending is causing you serious trouble, please reach out to a professional or a support organization.</p>
+      <article class="step" style="--c:#6B4FA8" data-c="#6B4FA8">
+        <p class="kicker">The shopping shield</p>
+        <h2 class="h2">Shield your<br>shopping apps.</h2>
+        <div class="says"><div class="face" data-face></div><div><p>It makes the apps and websites you shop on harder to reach. Choose how it works for you:</p></div></div>
+        <div class="chips modes"><span class="chip">All day</span><span class="chip">Every night</span><span class="chip">A daily time limit</span><span class="chip">Your own hours</span></div>
+        <div class="phone"><img src="img/s-homeShield.jpg" alt="The home screen with the shopping shield turned on" loading="lazy"></div>
+      </article>
 
-<p class="foot"><a href="privacy.html">Privacy Policy</a></p>
+      <article class="step" style="--c:#2F3B4C" data-c="#2F3B4C">
+        <p class="kicker">When you open one</p>
+        <h2 class="h2">A nudge before<br>you shop.</h2>
+        <div class="says"><div class="face" data-face></div><div><p>When you open one, this is what you see first.</p><p>Need a break from the shield? Take a short one. It comes back by itself.</p></div></div>
+        <div class="phone"><img src="img/s-shield.jpg" alt="The screen shown over a shielded app: Your turtle says: slow down" loading="lazy"></div>
+      </article>
+
+      <article class="step" style="--c:#2B6CB0;--chip-ink:#1D4E89" data-c="#2B6CB0">
+        <p class="kicker">Urge SOS</p>
+        <h2 class="h2">Outlast<br>the urge.</h2>
+        <div class="says"><div class="face" data-face></div><div><p>You are in a store, or an ad just got you, and you are about to pay. Give me ten minutes first, and we think it through together.</p></div></div>
+        <p class="asked">What set it off?</p>
+        <div class="chips" id="triggers">
+          <button type="button" class="chip" aria-pressed="false" data-say="Boredom is sneaky. Shops are built to feel like something to do.">Bored</button>
+          <button type="button" class="chip" aria-pressed="false" data-say="That makes sense. Buying something can feel like control when everything else is a lot.">Stressed</button>
+          <button type="button" class="chip" aria-pressed="false" data-say="Then it's working as designed. Someone was paid to make you want that.">An ad or post</button>
+          <button type="button" class="chip" aria-pressed="false" data-say="Countdowns are there to rush you. A turtle doesn't rush.">A sale</button>
+          <button type="button" class="chip" aria-pressed="false" data-say="Wanting to show up well is fair. Let's see what you already have before buying new.">An event</button>
+        </div>
+        <p class="reply" id="triggerSay" aria-live="polite"></p>
+        <div class="phone"><img src="img/s-urgeWait.jpg" alt="Urge SOS, with a timer counting down while the urge passes" loading="lazy"></div>
+      </article>
+
+      <article class="step" style="--c:#2A8A4B" data-c="#2A8A4B">
+        <p class="kicker">Your garden</p>
+        <h2 class="h2">Watch your<br>garden grow.</h2>
+        <div class="says"><div class="face" data-face></div><div><p>Every time you let something go, a flower grows. It is here to make you feel good about doing something good for yourself.</p></div></div>
+        <div class="phone"><img src="img/s-garden.jpg" alt="The garden screen, with a calendar of flowers planted this month" loading="lazy"></div>
+      </article>
+
+    </div>
+    <div class="tour-phone">
+      <div class="phone cycle" id="tourPhone">
+        <img class="on" src="img/s-waiting.jpg" alt="The waiting list, with two things waiting and their prices" loading="lazy">
+        <img src="img/s-buy.jpg" alt="The Should I buy this? screen with its three questions" loading="lazy">
+        <img src="img/s-homeShield.jpg" alt="The home screen with the shopping shield turned on" loading="lazy">
+        <img src="img/s-shield.jpg" alt="The screen shown over a shielded app: Your turtle says: slow down" loading="lazy">
+        <img src="img/s-urgeWait.jpg" alt="Urge SOS, with a timer counting down while the urge passes" loading="lazy">
+        <img src="img/s-garden.jpg" alt="The garden screen, with a calendar of flowers planted this month" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Try it -->
+<section class="play" id="try">
+  <div class="wrap">
+    <div class="play-head">
+      <h2 class="h2 rv">Try it right here.</h2>
+      <p class="rv" style="--rd:80ms">Want something? Tell your turtle. This is a small demo: nothing you type is saved or sent anywhere.</p>
+    </div>
+
+    <div class="play-grid">
+      <div class="world rv" id="world" data-scenery="meadow">
+        <div class="world-scene" id="worldScene">
+          <svg class="scene" viewBox="0 0 360 340" aria-hidden="true">
+            <defs>
+              <linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky0)"/><stop offset="0.6" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+              <radialGradient id="wSun" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#FFC83D"/></radialGradient>
+              <linearGradient id="wBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--back0)"/><stop offset="1" style="stop-color:var(--back1)"/></linearGradient>
+              <linearGradient id="wFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--front0)"/><stop offset="1" style="stop-color:var(--ground)"/></linearGradient>
+            </defs>
+            <rect x="0" y="-400" width="360" height="740" style="fill:var(--sky0)"/>
+            <rect x="0" y="-60" width="360" height="400" fill="url(#wSky)"/>
+            <g class="day-only"><circle class="glow" cx="296" cy="62" r="40" fill="#FFD86B" opacity="0.35"/><circle cx="296" cy="62" r="28" fill="url(#wSun)"/></g>
+            <g class="night-only">
+              <circle cx="292" cy="62" r="38" fill="#FFF3C4" opacity="0.12"/><circle cx="292" cy="62" r="26" fill="#FFF3C4"/><circle cx="281" cy="55" r="22" fill="#2A3463"/>
+              <circle class="star" cx="40" cy="50" r="2.5" fill="#FFF3C4"/><circle class="star" cx="92" cy="96" r="2.5" fill="#FFF3C4"/><circle class="star" cx="150" cy="40" r="2.5" fill="#FFF3C4"/><circle class="star" cx="210" cy="84" r="2.5" fill="#FFF3C4"/><circle class="star" cx="330" cy="130" r="2.5" fill="#FFF3C4"/><circle class="star" cx="60" cy="150" r="2.5" fill="#FFF3C4"/><circle class="star" cx="250" cy="30" r="2.5" fill="#FFF3C4"/>
+            </g>
+            <g class="sc sc-mountains"><path class="mt1" d="M24 264 L96 166 L168 264 Z"/><path class="snow" d="M96 166 L80 188 L89 184 L96 193 L104 183 L112 188 Z"/><path class="mt2" d="M118 264 L172 192 L228 264 Z"/><path class="snow" d="M172 192 L160 208 L167 205 L173 212 L179 204 L185 209 Z"/></g>
+            <g class="sc sc-rainbow" fill="none" stroke-width="9" opacity="0.6"><path d="M-70 292 A150 150 0 0 1 230 292" stroke="#FF8FA3"/><path d="M-61 292 A141 141 0 0 1 221 292" stroke="#FFC36B"/><path d="M-52 292 A132 132 0 0 1 212 292" stroke="#FFE98A"/><path d="M-43 292 A123 123 0 0 1 203 292" stroke="#8ED081"/><path d="M-34 292 A114 114 0 0 1 194 292" stroke="#8FC8FF"/></g>
+            <path d="M-20 262 Q60 214 130 244 T260 222 T400 250 L400 340 L-20 340 Z" style="fill:var(--far)" opacity="0.75"/>
+            <g class="day-only"><g class="wc"><use href="#cloud" transform="translate(0 48) scale(1.2)"/></g><g class="wc b"><use href="#cloud" transform="translate(0 104) scale(0.9)" opacity="0.9"/></g></g>
+            <path d="M-20 270 Q90 180 200 250 T400 230 L400 340 L-20 340 Z" fill="url(#wBack)"/>
+            <g class="sc sc-lake"><ellipse class="lake" cx="92" cy="248" rx="34" ry="8" stroke="#fff" stroke-width="1.5" stroke-opacity="0.55"/><path d="M74 246 Q86 242 100 245" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><path d="M122 249 L122 235 M127 249 L127 239" fill="none" stroke="#3E8E4E" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="122" cy="234" rx="1.8" ry="3.4" fill="#9A6B43"/><ellipse cx="127" cy="238" rx="1.6" ry="3" fill="#9A6B43"/></g>
+            <g class="sc sc-cottage"><path d="M70 224 Q84 240 72 266" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/><rect class="cot-chimney" x="76" y="196" width="4" height="8"/><rect class="cot-wall" x="58" y="206" width="22" height="18" rx="1.5"/><path class="cot-roof" d="M53 208 L69 194 L85 208 Z"/><rect class="cot-door" x="61" y="214" width="6" height="10" rx="1"/><rect class="cot-window" x="71" y="211" width="6" height="6" rx="1"/></g>
+            <path d="M-20 296 Q110 232 220 286 T400 276 L400 340 L-20 340 Z" fill="#000" opacity="0.1"/>
+            <path d="M-20 300 Q110 236 220 290 T400 280 L400 340 L-20 340 Z" fill="url(#wFront)"/>
+            <path d="M-20 300 Q110 236 220 290 T400 280" fill="none" stroke="#fff" stroke-width="2" opacity="0.35"/>
+          </svg>
+          <div id="garden" aria-hidden="true"></div>
+          <div class="bubble" id="worldSay" aria-live="polite">Hi! Want something? Let's slow down and think it over together.</div>
+          <div class="world-turtle" id="worldTurtleBox"><button type="button" class="turtle" id="worldTurtle" aria-label="Your turtle"></button></div>
+        </div>
+        <div class="kept">
+          <div class="amt" id="keptAmt">$120.00</div>
+          <div class="cap">Kept by letting things go</div>
+          <div class="goal"><i id="goalBar"></i></div>
+          <div class="row"><span id="goalText">A trip: $380.00 to go</span><span><b id="flowerN">4</b> flowers</span></div>
+        </div>
+      </div>
+
+      <div class="askbox rv" style="--rd:120ms">
+        <div id="formView" style="display:contents">
+          <h3>Should I buy this?</h3>
+          <div class="advice"><div class="face" data-face></div><span id="advice" aria-live="polite">Tell me about it. No rush, I have all day.</span></div>
+          <div class="two">
+            <div class="field"><label for="what">What is it?</label><input id="what" type="text" maxlength="40" value="New sneakers" autocomplete="off"></div>
+            <div class="field"><label for="cost">How much does it cost?</label><input id="cost" type="text" inputmode="decimal" maxlength="9" value="89.00" autocomplete="off"></div>
+          </div>
+          <div class="q"><span>Do I really need it?</span><span class="yn"><button type="button" class="opt" aria-pressed="false">Yes</button><button type="button" class="opt" aria-pressed="false">No</button></span></div>
+          <div class="q"><span>Can I comfortably afford it?</span><span class="yn"><button type="button" class="opt" aria-pressed="false">Yes</button><button type="button" class="opt" aria-pressed="false">No</button></span></div>
+          <div class="q"><span>Will I still care in a week?</span><span class="yn"><button type="button" class="opt" aria-pressed="false">Yes</button><button type="button" class="opt" aria-pressed="false">No</button></span></div>
+          <p class="small">How long should we wait?</p>
+          <div class="waits" id="waits"><button type="button" class="opt" aria-pressed="true" data-h="24">24 hours</button><button type="button" class="opt" aria-pressed="false" data-h="48">48 hours</button><button type="button" class="opt" aria-pressed="false" data-h="168">1 week</button><button type="button" class="opt" aria-pressed="false" data-h="720">30 days</button></div>
+          <button type="button" class="big" id="addBtn">Add to waiting list</button>
+        </div>
+        <div id="listView" class="listing" hidden>
+          <h3>Waiting list</h3>
+          <div class="advice"><div class="face" data-face></div><span>When the wait is over, you decide: let it go, or buy it.</span></div>
+          <div class="item">
+            <div class="top"><span id="itName"></span><span id="itPrice"></span></div>
+            <div class="bar"><i></i></div>
+            <div class="left" id="itLeft"></div>
+            <div class="pair"><button type="button" class="big" id="letGo">Let it go</button><button type="button" class="big dim" id="bought">I bought it</button></div>
+          </div>
+          <p class="small">In UnCart, this is where it would wait. Here, you can decide right away.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="yours">
+      <div class="rv">
+        <p>Fill one garden and a new one opens.</p>
+        <div class="chips" id="sceneries">
+          <button type="button" class="chip" aria-pressed="true" data-s="meadow">Meadow</button>
+          <button type="button" class="chip" aria-pressed="false" data-s="lake">Lakeside</button>
+          <button type="button" class="chip" aria-pressed="false" data-s="mountains">Mountain View</button>
+          <button type="button" class="chip" aria-pressed="false" data-s="rainbow">Rainbow Valley</button>
+          <button type="button" class="chip" aria-pressed="false" data-s="cottage">Cottage Hill</button>
+        </div>
+      </div>
+      <div class="rv" style="--rd:100ms">
+        <p>Five looks to choose from.</p>
+        <div class="looks" id="looks">
+          <button type="button" class="sw" aria-pressed="true" data-look="forest" style="--a:#7CCBFA;--b:#2A8A4B"><i></i>Forest</button>
+          <button type="button" class="sw" aria-pressed="false" data-look="ocean" style="--a:#A6DDE8;--b:#2B6CB0"><i></i>Ocean</button>
+          <button type="button" class="sw" aria-pressed="false" data-look="blossom" style="--a:#A9D8F7;--b:#B83F72"><i></i>Blossom</button>
+          <button type="button" class="sw" aria-pressed="false" data-look="plum" style="--a:#F7C6D9;--b:#6B4FA8"><i></i>Plum</button>
+          <button type="button" class="sw" aria-pressed="false" data-look="slate" style="--a:#BCCBDA;--b:#2F3B4C"><i></i>Slate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon">
+  <p class="sr">Things your turtle says in UnCart:</p>
+  <div class="track">
+    <span>Countdowns are there to rush you. A turtle doesn't rush.</span><span>Waiting isn't missing out. It's choosing.</span><span>Real needs are still real tomorrow, and they survive a one-day wait. Urges usually don't.</span><span>If it is a good idea, it will still be a good idea tomorrow.</span><span>Nobody is telling you no.</span><span>Tell me about it. No rush, I have all day.</span>
+    <span aria-hidden="true">Countdowns are there to rush you. A turtle doesn't rush.</span><span aria-hidden="true">Waiting isn't missing out. It's choosing.</span><span aria-hidden="true">Real needs are still real tomorrow, and they survive a one-day wait. Urges usually don't.</span><span aria-hidden="true">If it is a good idea, it will still be a good idea tomorrow.</span><span aria-hidden="true">Nobody is telling you no.</span><span aria-hidden="true">Tell me about it. No rush, I have all day.</span>
+  </div>
+</div>
+
+<!-- 7. Private by design, and questions -->
+<section class="private">
+  <div class="wrap">
+    <h2 class="h2 rv">Private by design.</h2>
+    <p class="sub rv" style="--rd:80ms">What you write in UnCart stays on your iPhone. We never see your waiting list, your journal or which apps you shield.</p>
+    <div class="no">
+      <div class="rv"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.500 2 8 6"/><path class="slash" d="M3 3l18 18"/></svg></span><b>No account</b><span>No sign-in, no email address needed</span></div>
+      <div class="rv" style="--rd:100ms"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4zM17.500 9a4 4 0 0 1 0 6"/><path class="slash" d="M3 3l18 18"/></svg></span><b>No ads</b><span>No advertising and no advertising identifiers</span></div>
+      <div class="rv" style="--rd:200ms"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></span><b>No tracking</b><span>No tracking across other apps or websites</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="h2 rv">Questions</h2>
+    <details class="rv"><summary>Is UnCart free?</summary><p>UnCart is free to try for 7 days. After that it needs a subscription, monthly or yearly. Payment goes through your Apple account, and you can cancel there at any time.</p></details>
+    <details class="rv"><summary>Will it stop me from buying things I need?</summary><p>No. Anything you want waits on your waiting list for a day or longer. When the wait is over, you decide: let it go, or buy it and mean it.</p></details>
+    <details class="rv"><summary>How does the shopping shield work?</summary><p>It uses Apple's Screen Time to pause the shopping apps and websites you choose. You pick how it works for you: all day, every night, a daily time limit across your shopping apps, or your own hours. Need a break from the shield? Take a short one. It comes back by itself.</p></details>
+    <details class="rv"><summary>Can UnCart see what I write, or which apps I shield?</summary><p>No. What you write in UnCart stays on your iPhone, and UnCart cannot see the names of the apps you picked. The <a href="privacy.html">Privacy Policy</a> has the details.</p></details>
+    <details class="rv"><summary>Is this therapy or financial advice?</summary><p>No. UnCart is a self-help tool. It is not medical, psychological or financial advice. If spending is causing you serious trouble, please reach out to a professional or a support organization.</p></details>
+  </div>
+</section>
+
+<!-- 8. The close -->
+<section class="night" id="get">
+  <svg class="curve top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V52C180 6 420 -6 700 34S1220 78 1440 26V100Z" fill="#FBF8F1"/></svg>
+  <div id="stars" aria-hidden="true"></div>
+  <svg class="moon" viewBox="0 0 84 84" aria-hidden="true"><defs><mask id="crescent"><circle cx="44" cy="44" r="26" fill="#fff"/><circle cx="33" cy="37" r="22" fill="#000"/></mask></defs><circle cx="44" cy="44" r="38" fill="#FFF3C4" opacity="0.12"/><circle cx="44" cy="44" r="26" fill="#FFF3C4" mask="url(#crescent)"/></svg>
+  <div class="wrap night-copy">
+    <h2 class="h2 rv">Want it?<br>Wait on it.</h2>
+    <p class="rv" style="--rd:80ms">UnCart is free to try for 7 days. After that it needs a monthly or yearly subscription, which you can cancel at any time in your Apple account settings.</p>
+    <span class="soon light rv" style="--rd:160ms">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.9 5v4.6l3.3 2-.9 1.5-4.2-2.5V7z"/></svg>
+      <span><small>Coming soon to the</small>App Store for iPhone</span>
+    </span>
+  </div>
+  <div class="night-turtle">
+    <div class="bubble" id="nightSay" aria-live="polite">Shh... I'm waiting it out with you.</div>
+    <button type="button" class="turtle" id="nightTurtle" aria-label="Your turtle, tucked in for the night. Tap to wake it."></button>
+  </div>
+  <svg class="hill far" viewBox="0 200 360 140" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 262 Q60 214 130 244 T260 222 T400 250 L400 340 L-20 340 Z" style="fill:var(--far)" opacity="0.75"/></svg>
+  <svg class="hill back" viewBox="0 200 360 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hbN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--back0)"/><stop offset="1" style="stop-color:var(--back1)"/></linearGradient></defs><path d="M-20 270 Q90 180 200 250 T400 230 L400 340 L-20 340 Z" fill="url(#hbN)"/></svg>
+  <svg class="hill front" viewBox="0 200 360 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hfN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--front0)"/><stop offset="1" style="stop-color:var(--ground)"/></linearGradient></defs><path d="M-20 296 Q110 232 220 286 T400 276 L400 340 L-20 340 Z" fill="#000" opacity="0.1"/><path d="M-20 300 Q110 236 220 290 T400 280 L400 340 L-20 340 Z" fill="url(#hfN)"/><path d="M-20 300 Q110 236 220 290 T400 280" fill="none" stroke="#fff" stroke-width="2" opacity="0.1" vector-effect="non-scaling-stroke"/></svg>
+  <div class="meadow" id="nightMeadow" aria-hidden="true"></div>
+  <div class="wordmark" aria-hidden="true">UnCart</div>
+</section>
+
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+      <a href="mailto:tadpwm@gmail.com">Contact</a>
+    </nav>
+    <p>UnCart is a self-help tool. It is not medical, psychological or financial advice.</p>
+    <p>&copy; 2026 UnCart. Apple, iPhone and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="home.js" defer></script>
 </body>
 </html>
