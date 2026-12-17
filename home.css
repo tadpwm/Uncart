@@ -158,6 +158,18 @@ section[id] { scroll-margin-top: 70px; }
 .soon svg { width: 28px; height: 28px; flex: none; }
 .soon.light { background: #fff; color: #0d1016; }
 .trial { font-weight: 700; font-size: 15px; }
+/* Apple's own App Store button. Apple's rules for it: once per page, never changed, tilted or animated, and
+   nothing else within a quarter of its height around it (14px here; the gaps around it are 16px or more). */
+.badge { display: inline-block; flex: none; margin: 2px; line-height: 0; }
+.badge img { display: block; height: 56px; width: auto; max-width: none; }
+.cta.still { animation: none; }
+.cta.still .trial { animation: rise 0.7s 0.75s backwards; }
+/* Keeps the words and Apple's button above the hills, flowers and trees on short or very wide windows.
+   The page grows a little taller there instead of letting the scenery come up behind the button. */
+.hero-copy.above-hills { padding-bottom: calc(var(--band) * 0.9 + 16px); }
+/* Our own button for the end of the page, where Apple's button may not appear a second time. */
+.getbtn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: #fff; color: #0d1016; font-weight: 800; font-size: 17px; line-height: 1.2; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); }
+.getbtn:hover { background: #F4F1EA; }
 @keyframes word { from { opacity: 0; transform: translateY(0.5em) rotate(4deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 
@@ -410,6 +422,7 @@ button.chip:hover { background: rgba(255, 255, 255, 0.26); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 104px; text-align: center; }
   .hero h1 { font-size: clamp(42px, 12.4vw, 76px); }
   .hero-copy { max-width: none; padding-top: 0; }
+  .hero-copy.above-hills { padding-bottom: 0; }
   .hero .lead { margin-left: auto; margin-right: auto; }
   .cta { justify-content: center; }
   .hero-stage { justify-content: center; }
